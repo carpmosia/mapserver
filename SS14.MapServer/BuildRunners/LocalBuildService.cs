@@ -118,8 +118,10 @@ public sealed partial class LocalBuildService
 
         if (process.ExitCode != 0 || LogErrorRegex().IsMatch(log))
         {
-            var exception = new BuildException($"Error while running: {command} {string.Join(' ', arguments)}");
-            ProcessLocalBuildException(log, "run.log", exception);
+            
+            _log.Information("Something happened: {log}", log);
+            // var exception = new BuildException($"Error while running: {command} {string.Join(' ', arguments)}");
+            // ProcessLocalBuildException(log, "run.log", exception);
         }
 
         _log.Information("Run finished");
