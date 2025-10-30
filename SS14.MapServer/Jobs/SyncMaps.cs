@@ -18,7 +18,7 @@ public class SyncMaps : IJob
     private readonly ProcessQueue _processQueue;
 
     public List<string>? Maps { get; set; }
-    public string GitRef { get; set; } = "master";
+    public string GitRef { get; set; } = "dev";
     public bool SyncAll { get; set; } = false;
     public bool ForceTiled { get; set; } = false;
 
