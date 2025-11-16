@@ -23,6 +23,9 @@ public class Map
     [Required]
     public List<Grid> Grids {get;} = new();
 
+    [Required]
+    public bool InRotation {get; set;} = default!;
+
     [Column(TypeName = "jsonb")]
     public List<ParallaxLayer> ParallaxLayers { get; set; } = new();
 
