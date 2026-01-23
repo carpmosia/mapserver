@@ -101,6 +101,8 @@ public class MapController : ControllerBase
         if (map == null)
             return NotFound();
 
+        map.DisplayName = map.DisplayName.Replace("Carp_", "").Replace("Legacy_", "");
+
         return SetMapGridUrls(map);
     }
 
