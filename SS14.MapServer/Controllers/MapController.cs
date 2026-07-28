@@ -66,7 +66,7 @@ public class MapController : ControllerBase
         if (maps.Count == 0)
             return new NotFoundResult();
 
-        var mapIds = maps.Select(map => new MapListEntry(map.DisplayName.Replace("Carp_", "").Replace("Legacy_", "").Replace("Terminal_", ""), map.MapId));
+        var mapIds = maps.Select(map => new MapListEntry(map.DisplayName.Replace("Carp_", "").Replace("Legacy_", "").Replace("Terminal_", "").Replace("_", " "), map.MapId));
         return new MapList(mapIds.ToList());
     }
 
@@ -83,7 +83,7 @@ public class MapController : ControllerBase
         if (map == null)
             return NotFound();
 
-        map.DisplayName = map.DisplayName.Replace("Carp_", "").Replace("Legacy_", "").Replace("Terminal_", "");
+        map.DisplayName = map.DisplayName.Replace("Carp_", "").Replace("Legacy_", "").Replace("Terminal_", "").Replace("_", " ");
 
         return SetMapGridUrls(map);
     }
@@ -101,7 +101,7 @@ public class MapController : ControllerBase
         if (map == null)
             return NotFound();
 
-        map.DisplayName = map.DisplayName.Replace("Carp_", "").Replace("Legacy_", "").Replace("Terminal_", "");
+        map.DisplayName = map.DisplayName.Replace("Carp_", "").Replace("Legacy_", "").Replace("Terminal_", "").Replace("_", " ");
 
         return SetMapGridUrls(map);
     }
