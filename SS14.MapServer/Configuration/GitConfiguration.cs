@@ -49,6 +49,11 @@ public sealed class GitConfiguration
         "**/*.cs"
     };
 
+    public List<string> AllowedCodeChangePatterns { get; set; } = new()
+    {
+        "Content.IntegrationTests/_Carpmosia/Tests/MappingGuidelinesTest.cs"
+    };
+
     /// <summary>
     /// Setting this to true enables listening to the PullRequest event for putting the rendered map as a comment into the PR
     /// </summary>
