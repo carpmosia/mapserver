@@ -176,6 +176,7 @@ public class GitHubWebhookController : ControllerBase
         //Check for code files
         var codeFileMatcher = new Matcher();
         codeFileMatcher.AddIncludePatterns(_gitConfiguration.CodeChangePatterns);
+        codeFileMatcher.AddExcludePatterns(_gitConfiguration.AllowedCodeChangePatterns);
         var codeFileMatchResult = codeFileMatcher.Match(files);
 
         if (codeFileMatchResult.HasMatches)
