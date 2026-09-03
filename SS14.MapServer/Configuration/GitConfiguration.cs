@@ -51,7 +51,7 @@ public sealed class GitConfiguration
 
     public List<string> AllowedCodeChangePatterns { get; set; } = new()
     {
-        "Content.IntegrationTests/_Carpmosia/Tests/MappingGuidelinesTest.cs"
+        "Content.IntegrationTests/_Carpmosia/Tests/MapRulesTest*.cs"
     };
 
     /// <summary>
